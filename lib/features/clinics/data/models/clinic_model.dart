@@ -1,7 +1,7 @@
 import '../../domain/entities/clinic_entity.dart';
 
 class PaymentConfigModel extends PaymentConfig {
-  PaymentConfigModel({
+  const PaymentConfigModel({
     required super.examinationFee,
     super.examinationQrCodePath,
     required super.followUpFee,
@@ -25,10 +25,25 @@ class PaymentConfigModel extends PaymentConfig {
       'follow_up_qr_code_path': followUpQrCodePath,
     };
   }
+
+  @override
+  PaymentConfigModel copyWith({
+    double? examinationFee,
+    String? examinationQrCodePath,
+    double? followUpFee,
+    String? followUpQrCodePath,
+  }) {
+    return PaymentConfigModel(
+      examinationFee: examinationFee ?? this.examinationFee,
+      examinationQrCodePath: examinationQrCodePath ?? this.examinationQrCodePath,
+      followUpFee: followUpFee ?? this.followUpFee,
+      followUpQrCodePath: followUpQrCodePath ?? this.followUpQrCodePath,
+    );
+  }
 }
 
 class ClinicModel extends ClinicEntity {
-  ClinicModel({
+  const ClinicModel({
     required super.id,
     required super.doctorName,
     required super.email,
@@ -61,7 +76,8 @@ class ClinicModel extends ClinicEntity {
       longitude: (json['longitude'] as num).toDouble(),
       operatingHours: json['operating_hours'] as String,
       averageExamTimeMinutes: json['average_exam_time_minutes'] as int,
-      paymentConfig: PaymentConfigModel.fromJson(json['payment_config'] as Map<String, dynamic>),
+      paymentConfig: PaymentConfigModel.fromJson(
+          json['payment_config'] as Map<String, dynamic>),
       isActive: json['is_active'] as bool? ?? true,
     );
   }
@@ -84,5 +100,45 @@ class ClinicModel extends ClinicEntity {
       'payment_config': (paymentConfig as PaymentConfigModel).toJson(),
       'is_active': isActive,
     };
+  }
+
+  /// Returns a new [ClinicModel] with updated fields.
+  @override
+  ClinicModel copyWith({
+    String? id,
+    String? doctorName,
+    String? email,
+    String? phone,
+    String? speciality,
+    String? bio,
+    String? profileImageUrl,
+    String? clinicName,
+    String? address,
+    double? latitude,
+    double? longitude,
+    String? operatingHours,
+    int? averageExamTimeMinutes,
+    PaymentConfig? paymentConfig,
+    bool? isActive,
+  }) {
+    return ClinicModel(
+      id: id ?? this.id,
+      doctorName: doctorName ?? this.doctorName,
+      email: email ?? this.email,
+      phone: phone ?? this.phone,
+      speciality: speciality ?? this.speciality,
+      bio: bio ?? this.bio,
+      profileImageUrl: profileImageUrl ?? this.profileImageUrl,
+      clinicName: clinicName ?? this.clinicName,
+      address: address ?? this.address,
+      latitude: latitude ?? this.latitude,
+      longitude: longitude ?? this.longitude,
+      operatingHours: operatingHours ?? this.operatingHours,
+      averageExamTimeMinutes:
+          averageExamTimeMinutes ?? this.averageExamTimeMinutes,
+      paymentConfig: (paymentConfig as PaymentConfigModel?) ??
+          (this.paymentConfig as PaymentConfigModel),
+      isActive: isActive ?? this.isActive,
+    );
   }
 }

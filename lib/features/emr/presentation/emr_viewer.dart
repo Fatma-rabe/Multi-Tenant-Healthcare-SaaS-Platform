@@ -63,7 +63,7 @@ class EMRViewer extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 16.0),
       child: ListTile(
         leading: CircleAvatar(
-          backgroundColor: color.withOpacity(0.2),
+          backgroundColor: color.withValues(alpha: 0.2),
           child: Icon(icon, color: color),
         ),
         title: Text(title, style: const TextStyle(fontWeight: FontWeight.bold)),
